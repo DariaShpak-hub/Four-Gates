@@ -1,0 +1,3 @@
+# Dependencies for the Scope visualization explainer (viz_app.py / viz_cli.py).
+anthropic>=0.116
+streamlit>=1.30

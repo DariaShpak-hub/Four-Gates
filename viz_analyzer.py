@@ -234,6 +234,30 @@ def analyze_stream(
         )
 
 
+def fetch_image_url(url: str, timeout: float = 20.0, max_bytes: int = 8_000_000) -> tuple[bytes, str]:
+    """Download an image from a URL and return (bytes, media_type).
+
+    Validates the response is a supported image type and within a size cap.
+    Used by the app's built-in examples, which reference images by URL rather
+    than bundling third-party figures into the repo.
+    """
+    import urllib.request
+
+    req = urllib.request.Request(url, headers={"User-Agent": "Scope/1.0 (viz-explainer)"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 — fixed https URLs
+        media_type = (resp.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        data = resp.read(max_bytes + 1)
+
+    if len(data) > max_bytes:
+        raise ValueError(f"Image is larger than the {max_bytes // 1_000_000} MB limit.")
+    if media_type not in SUPPORTED_MEDIA_TYPES:
+        # Fall back to extension sniffing when the server sends a generic type.
+        media_type = guess_media_type(url, fallback=media_type or "image/png")
+    if media_type not in SUPPORTED_MEDIA_TYPES:
+        raise ValueError(f"URL did not return a supported image type (got {media_type!r}).")
+    return data, media_type
+
+
 def guess_media_type(filename: str, fallback: str = "image/png") -> str:
     """Best-effort media type from a filename extension."""
     lower = filename.lower()

@@ -28,8 +28,8 @@ trends.
 ```
 viz_analyzer.py   The engine. Image + settings in → explanation out.
                   analyze() (full) and analyze_stream() (incremental). No UI.
-viz_app.py        Streamlit UI: camera capture OR file upload, audience picker,
-                  optional focus question, streamed answer.
+viz_app.py        Streamlit UI: camera capture, file upload, OR a built-in
+                  example, audience picker, optional focus question, streamed answer.
 viz_cli.py        Headless / scriptable path over the same engine.
 ```
 
@@ -69,6 +69,15 @@ python viz_cli.py plot.png --focus "what does the shaded band mean?"
 | Audience  | `kid`, `general`, `student`, `new_expert` | How much prior knowledge the explanation assumes. |
 | Focus     | free text | An extra question answered inside the most relevant section. |
 | Model     | env `VIZ_MODEL` (default `claude-opus-5`) | The vision model to use. |
+
+## Built-in examples
+
+The **✨ Examples** tab in the app offers a couple of well-known complex
+visualizations to try without a chart of your own (Brookings' extreme-poverty
+distribution and Google's Music Timeline streamgraph). These are fetched from
+their source URLs on click and shown with attribution — they are not bundled
+into the repo. A camera photo or upload always takes precedence over a selected
+example.
 
 ## Notes
 
